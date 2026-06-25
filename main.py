@@ -10,20 +10,20 @@ completion = client.chat.completion.create(
 )
 
 class Agent:
-    def __init__(self, system=''):
+    def __init__(self, system=""):
         self.system = system
-        self.messages = []
+        self.message = []
         if self.system:
             self.messages.append({
                 'role': 'system', 'content': system,
             })
 
     def __call__(self, message):
-        self.messages.append({'role': 'user', 'content': message})
-        result = self.execute()
-        self.messages.append({'role': 'assistant', 'content': result })
+        self.message = ({'role':'user','content': message})
+        result = self.execute
+        self.message = ({'role':'assistant','content': message})
         return result
-
+       
     def execute(self):
         completion = client.chat.completions.create(
             model='gpt-4o',
